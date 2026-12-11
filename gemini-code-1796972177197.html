@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070707">
+  <meta name="description" content="TEMAGAS — тексты песен, исполнители и релизы. Все тексты тут.">
+  <title>TEMAGAS — Все тексты тут</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #070707;
+      --panel: #111111;
+      --panel2: #171717;
+      --line: #232323;
+      --text: #f3f3f0;
+      --muted: #8c8c86;
+      --accent: #f5e600;
+      --accent-hover: #e0d200;
+      --radius: 16px;
+      --player-space: 0px;
+    }
+    [data-theme="light"]{
+      --bg: #f6f6f2;
+      --panel: #ffffff;
+      --panel2: #ecece6;
+      --line: #d8d8d0;
+      --text: #121212;
+      --muted: #64645e;
+      --accent: #b89d00;
+      --accent-hover: #9e8500;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 45%),
+        var(--bg);
+      color:var(--text);
+      font-family:Manrope,sans-serif;
+      min-height:100vh;
+      padding-bottom:var(--player-space);
+      transition:background .3s,color .3s,padding-bottom .25s;
+      letter-spacing:-0.2px;
+    }
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+
+    /* Шапка */
+    header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 86%, transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);transition:background .3s,border-color .3s}
+    .top{height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;font-size:23px;flex-shrink:0}
+    .brand-mark{width:38px;height:38px;background:var(--accent);color:#070707;border-radius:10px;display:grid;place-items:center;font-size:16px;font-weight:900;transform:rotate(-4deg)}
+    .brand em{font-style:normal;color:var(--accent)}
+
+    nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav button{background:transparent;border:0;color:var(--muted);padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;white-space:nowrap;transition:.2s}
+    nav button:hover,nav button.active{background:var(--panel2);color:var(--text)}
+
+    .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .theme-toggle{background:var(--panel);border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:15px;transition:.2s}
+    .theme-toggle:hover{border-color:var(--muted)}
+    .owner-open{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;font-size:13px;white-space:nowrap;transition:.2s}
+    .owner-open:hover,.owner-open.active{border-color:var(--accent);color:var(--accent)}
+
+    /* Hero */
+    .hero{padding:64px 0 36px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px}
+    .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
+    h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-2px;margin:0 0 20px;font-weight:800}
+    h1 span{color:var(--accent)}
+    .hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:520px;margin:0 0 30px}
+
+    .search{display:flex;gap:10px;max-width:580px}
+    .search input{min-width:0;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 20px;color:var(--text);outline:none;font-size:15px;transition:border-color .2s}
+    .search input:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+    .search button,.primary{background:var(--accent);color:#070707;border:0;border-radius:14px;padding:0 24px;font-weight:800;font-size:14px;transition:background .2s,transform .15s}
+    .search button:hover,.primary:hover{background:var(--accent-hover)}
+    .primary:active{transform:scale(0.99)}
+    .primary:disabled{opacity:.5;cursor:not-allowed}
+
+    .hero-art{min-height:270px;position:relative;display:grid;place-items:center}
+    .art-ring{width:256px;height:256px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transform:rotate(-10deg)}
+    .art-inner{width:196px;height:196px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);font-size:54px;font-weight:900;letter-spacing:-4px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+
+    /* Статистика */
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 46px}
+    .stats.hidden{display:none}
+    .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px}
+    .stat b{display:block;font-size:28px;letter-spacing:-1px;margin-bottom:4px}
+    .stat span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+
+    /* Каталог */
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:36px 0 22px;flex-wrap:wrap}
+    .section-head h2{font-size:24px;letter-spacing:-0.5px;margin:0;font-weight:800}
+    .section-head p{color:var(--muted);font-size:13px;margin:6px 0 0}
+
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 16px;font-size:12px;font-weight:700;transition:.2s}
+    .filter:hover{color:var(--text);border-color:var(--muted)}
+    .filter.active{background:var(--text);border-color:var(--text);color:var(--bg)}
+
+    .track-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .track{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .track:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--text) 25%, transparent);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+
+    .cover{height:184px;background:var(--panel2);position:relative;display:grid;place-items:center;overflow:hidden;width:100%;border:0;padding:0}
+    .cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .35s ease}
+    .track:hover .cover img{transform:scale(1.03)}
+    .cover-art-gen{width:100%;height:100%;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+    .cover-art-gen span{font-size:12px;opacity:.8;margin-top:6px;font-weight:600}
+
+    .type{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.68);backdrop-filter:blur(8px);color:#fff;border-radius:6px;padding:5px 9px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;z-index:2}
+
+    .track-body{padding:18px;display:flex;flex-direction:column;flex:1}
+    .track h3{font-size:16px;margin:0 0 4px;letter-spacing:-0.2px;font-weight:700}
+    .artist{font-size:13px;color:var(--muted);font-weight:600}
+
+    .track-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:18px;flex-wrap:wrap}
+    .track-foot small{color:var(--muted);font-size:12px;font-weight:600}
+    .links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .links a,.links button.chip-btn{font-size:11px;text-decoration:none;color:var(--text);font-weight:700;border:1px solid var(--line);background:var(--panel2);padding:6px 10px;border-radius:8px;transition:.2s}
+    .links a:hover,.links button.chip-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .links button.play-chip{background:var(--accent);color:#070707;border-color:var(--accent)}
+    .links button.play-chip:hover{background:var(--accent-hover);color:#070707}
+
+    .empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:var(--radius);padding:48px 20px;text-align:center;color:var(--muted)}
+    .empty b{display:block;color:var(--text);margin-bottom:6px;font-size:16px}
+
+    .notice{margin:16px 0;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:14px 18px;border-radius:12px;font-size:13px}
+    .notice.error{border-color:#7a2e2e;color:#ff9e9e}
+    .notice.ok{border-color:#2e7a48;color:#9ef2b8}
+
+    /* Админ-панель */
+    .admin-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin:36px 0 48px}
+    .admin-panel.show{display:block}
+    .admin-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+    .admin-head h2{margin:0;font-size:22px;font-weight:800}
+    .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .admin-tab{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700}
+    .admin-tab.active{background:var(--accent);border-color:var(--accent);color:#070707}
+    .admin-page{display:none}
+    .admin-page.active{display:block}
+
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .field{display:flex;flex-direction:column;gap:6px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:12px;color:var(--muted);font-weight:700}
+    .field input,.field textarea,.field select{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--text);outline:none;font-size:14px}
+    .field textarea{min-height:160px;resize:vertical;line-height:1.6}
+    .form-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+    .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:700;border-radius:12px;padding:0 18px;transition:.2s}
+    .secondary:hover{border-color:var(--muted)}
+
+    .manage-list{display:flex;flex-direction:column;gap:10px}
+    .manage-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;flex-wrap:wrap}
+    .manage-item strong{display:block;font-size:14px}
+    .manage-item small{color:var(--muted);font-size:12px}
+    .manage-actions{display:flex;gap:8px}
+
+    /* Модалки */
+    .modal{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);padding:20px;place-items:center}
+    .modal.show{display:grid}
+    .modal-card{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 25px 60px rgba(0,0,0,.5);max-height:90vh;overflow:auto}
+    .close{float:right;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;font-weight:bold;display:grid;place-items:center}
+    .close:hover{border-color:var(--muted)}
+
+    .modal-meta{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+    .modal-cover{width:76px;height:76px;border-radius:14px;object-fit:cover;background:var(--panel2);flex-shrink:0;display:grid;place-items:center;font-weight:800;color:var(--accent)}
+    .modal-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .album-songs-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+    .album-song-btn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700}
+    .album-song-btn.active{background:var(--accent);border-color:var(--accent);color:#070707}
+    .lyrics{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);padding:20px;border-radius:14px;font-size:15px;line-height:1.85;color:var(--text);margin-top:16px}
+
+    /* Нижний плеер */
+    .sticky-player{
+      position:fixed;bottom:14px;left:50%;transform:translateX(-50%) translateY(140%);
+      width:min(1120px,calc(100% - 32px));
+      background:color-mix(in srgb, var(--panel) 92%, transparent);
+      border:1px solid var(--line);border-radius:20px;
+      padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+      z-index:100;backdrop-filter:blur(22px);box-shadow:0 18px 45px rgba(0,0,0,.45);
+      opacity:0;pointer-events:none;transition:transform .28s ease,opacity .28s ease;
+    }
+    .sticky-player.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+    .sp-info{display:flex;align-items:center;gap:12px;min-width:0;flex:1.1}
+    .sp-cover{width:46px;height:46px;border-radius:10px;background:var(--panel2);object-fit:cover;flex-shrink:0;display:grid;place-items:center;color:var(--accent);font-weight:800;overflow:hidden}
+    .sp-cover img{width:100%;height:100%;object-fit:cover}
+    .sp-title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sp-artist{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    .sp-controls{display:flex;align-items:center;gap:10px;flex:2;max-width:540px}
+    .sp-icon-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex-shrink:0;transition:.15s}
+    .sp-icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .sp-btn{background:var(--accent);color:#070707;border:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex-shrink:0;transition:.15s}
+    .sp-btn:hover{background:var(--accent-hover)}
+
+    .sp-progress-wrap{display:flex;align-items:center;gap:10px;width:100%}
+    .sp-time{font-size:11px;color:var(--muted);width:36px;text-align:center;font-variant-numeric:tabular-nums}
+    .sp-slider{flex:1;-webkit-appearance:none;appearance:none;background:var(--line);height:5px;border-radius:999px;outline:none}
+    .sp-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);cursor:pointer}
+
+    .sp-extra{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .sp-vol{width:76px;-webkit-appearance:none;appearance:none;background:var(--line);height:4px;border-radius:999px;outline:none}
+    .sp-vol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:11px;height:11px;border-radius:50%;background:var(--text);cursor:pointer}
+    .sp-close{background:transparent;border:0;color:var(--muted);font-size:16px;padding:6px;border-radius:8px}
+    .sp-close:hover{color:var(--text);background:var(--panel2)}
+
+    .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 22px;border-radius:99px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:200}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    footer{border-top:1px solid var(--line);margin-top:76px;padding:32px 0;color:var(--muted);font-size:13px}
+    .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    footer strong{color:var(--text)}
+
+    @media(max-width:860px){
+      .top{height:auto;min-height:70px;flex-wrap:wrap;padding:14px 0}
+      nav{order:3;width:100%;padding-bottom:4px}
+      .hero{grid-template-columns:1fr;padding-top:30px}
+      .hero-art{display:none}
+      .track-grid{grid-template-columns:repeat(2,1fr)}
+      .sticky-player{flex-direction:column;align-items:stretch;gap:10px;bottom:8px;width:calc(100% - 16px)}
+      .sp-controls{max-width:100%}
+      .sp-extra{justify-content:space-between}
+    }
+    @media(max-width:540px){
+      .wrap{width:min(1180px,calc(100% - 32px))}
+      .track-grid{grid-template-columns:1fr}
+      .form-grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body data-theme="dark">
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home" aria-label="TEMAGAS"><span class="brand-mark">T.</span><span>TEMA<em>GAS</em></span></a>
+    <nav aria-label="Основная навигация">
+      <button class="active" data-filter="home">Главная</button>
+      <button data-filter="tracks">Песни</button>
+      <button data-filter="artists">Исполнители</button>
+      <button data-filter="releases">Релизы</button>
+      <button data-filter="textAlbums">Текстовые альбомы</button>
+      <button id="addTabButton" style="display:none">Добавить</button>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">💡</button>
+      <button class="owner-open" id="ownerOpen">Вход владельца</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="home">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Музыка. Слова. Смысл.</div>
+      <h1>ВСЕ ТЕКСТЫ<br><span>ТУТ.</span></h1>
+      <p>TEMAGAS — пространство, где собраны тексты песен, релизы и музыка. Читай, находи любимые треки и открывай новое.</p>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Найти песню, исполнителя или строчку..." autocomplete="off">
+        <button id="searchBtn" type="submit">Найти</button>
+      </form>
+    </div>
+    <div class="hero-art"><div class="art-ring"><div class="art-inner">T.</div></div></div>
+  </section>
+
+  <section class="stats hidden" id="statsSection" aria-label="Статистика">
+    <div class="stat"><b id="trackCount">0</b><span>Треков и текстов</span></div>
+    <div class="stat"><b id="artistCount">0</b><span>Исполнителей</span></div>
+    <div class="stat"><b id="releaseCount">0</b><span>Релизов</span></div>
+  </section>
+
+  <div id="connectionNotice" class="notice" style="display:none">Подключение к каталогу…</div>
+
+  <section class="admin-panel" id="adminPanel">
+    <div class="admin-head">
+      <div>
+        <h2>Панель управления</h2>
+        <small style="color:var(--accent)">● Режим владельца активен</small>
+      </div>
+      <button class="secondary" id="logoutBtn" style="height:36px">Выйти</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-admin-tab="song">＋ Новая песня</button>
+      <button class="admin-tab" data-admin-tab="textAlbum">＋ Текстовый альбом</button>
+      <button class="admin-tab" data-admin-tab="manage">Управление</button>
+    </div>
+
+    <div class="admin-page active" id="adminSongPage">
+      <form id="trackForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <div class="field"><label for="title">Название трека *</label><input id="title" required maxlength="120" placeholder="Например, Ночной город"></div>
+          <div class="field"><label for="artist">Исполнитель *</label><input id="artist" required maxlength="120" value="Temagas"></div>
+          <div class="field"><label for="releaseName">Название релиза</label><input id="releaseName" maxlength="120" placeholder="Альбом или сингл"></div>
+          <div class="field"><label for="coverFile">Обложка (файл)</label><input id="coverFile" type="file" accept="image/*"></div>
+          <div class="field"><label for="coverUrl">Или ссылка на обложку</label><input id="coverUrl" type="url" placeholder="https://..."></div>
+          <div class="field full">
+            <div style="background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:16px">
+              <label for="audioFile" style="cursor:pointer;display:block">
+                <b>Аудиофайл трека (MP3, WAV)</b>
+                <p style="color:var(--muted);font-size:12px;margin:4px 0 0">Максимум 25 МБ. Загрузится в Storage и включит нижний плеер.</p>
+              </label>
+              <input id="audioFile" type="file" accept="audio/*" style="margin-top:10px;width:100%">
+              <div id="audioStatus" style="font-size:12px;color:var(--accent);margin-top:6px"></div>
+            </div>
+          </div>
+          <div class="field"><label for="youtubeUrl">YouTube</label><input id="youtubeUrl" type="url" placeholder="https://..."></div>
+          <div class="field"><label for="spotifyUrl">Spotify</label><input id="spotifyUrl" type="url" placeholder="https://..."></div>
+          <div class="field"><label for="otherUrl">Другая ссылка</label><input id="otherUrl" type="url" placeholder="https://..."></div>
+          <div class="field"><label for="otherLabel">Название ссылки</label><input id="otherLabel" maxlength="40" placeholder="Bandcamp / Apple Music"></div>
+          <div class="field full"><label for="lyrics">Текст песни *</label><textarea id="lyrics" required placeholder="Вставь текст песни…"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="primary" type="submit" id="saveBtn" style="height:44px">Опубликовать трек</button>
+          <button class="secondary" type="button" id="cancelEdit" hidden style="height:44px">Отмена</button>
+        </div>
+        <div id="formNotice" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div class="admin-page" id="adminTextAlbumPage">
+      <form id="textAlbumForm">
+        <input type="hidden" id="editAlbumId">
+        <div class="form-grid">
+          <div class="field"><label for="albumTitle">Название альбома *</label><input id="albumTitle" required maxlength="120" placeholder="Между строк"></div>
+          <div class="field"><label for="albumArtist">Исполнитель *</label><input id="albumArtist" required maxlength="120" value="Temagas"></div>
+          <div class="field full"><label for="albumDescription">Описание</label><textarea id="albumDescription" style="min-height:80px" placeholder="Пара слов об альбоме…"></textarea></div>
+          <div class="field"><label for="albumCoverFile">Обложка (файл)</label><input id="albumCoverFile" type="file" accept="image/*"></div>
+          <div class="field"><label for="albumCoverUrl">Или ссылка на обложку</label><input id="albumCoverUrl" type="url" placeholder="https://..."></div>
+          <div class="field full">
+            <label for="albumSongs">Песни и тексты *</label>
+            <p style="color:var(--muted);font-size:12px;margin:0">Формат: первая строка — название песни, далее текст. Между песнями строка с ---</p>
+            <textarea id="albumSongs" required style="min-height:220px" placeholder="Песня 1&#10;Текст песни 1&#10;&#10;---&#10;&#10;Песня 2&#10;Текст песни 2"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="primary" type="submit" id="saveAlbumBtn" style="height:44px">Опубликовать альбом</button>
+          <button class="secondary" type="button" id="cancelAlbumEdit" hidden style="height:44px">Отмена</button>
+        </div>
+        <div id="albumFormNotice" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div class="admin-page" id="adminManagePage">
+      <div class="manage-list" id="adminManageList"><div class="empty">Загружаем список…</div></div>
+    </div>
+  </section>
+
+  <section id="collection">
+    <div class="section-head">
+      <div><h2 id="collectionTitle">Популярные тексты</h2><p>Выбирай трек и читай тексты в оригинале</p></div>
+      <div class="filters" aria-label="Тип релиза">
+        <button class="filter active" data-kind="all">Все</button>
+        <button class="filter" data-kind="Single">Singles</button>
+        <button class="filter" data-kind="EP">EP</button>
+        <button class="filter" data-kind="Album">Albums</button>
+      </div>
+    </div>
+    <div class="track-grid" id="trackGrid"><div class="empty"><b>Загружаем каталог…</b></div></div>
+  </section>
+
+  <section id="textAlbumsSection" style="display:none">
+    <div class="section-head">
+      <div><h2>Текстовые альбомы</h2><p>Сборники стихов и текстов без привязки к аудио</p></div>
+    </div>
+    <div class="track-grid" id="textAlbumGrid"><div class="empty"><b>Загружаем альбомы…</b></div></div>
+  </section>
+</main>
+
+<!-- Нижний плеер -->
+<div class="sticky-player" id="stickyPlayer" role="region" aria-label="Аудиоплеер">
+  <div class="sp-info">
+    <div class="sp-cover" id="spCoverContainer">T.</div>
+    <div style="min-width:0">
+      <div class="sp-title" id="spTitle">Трек</div>
+      <div class="sp-artist" id="spArtist">Артист</div>
+    </div>
+  </div>
+  <div class="sp-controls">
+    <button class="sp-icon-btn" id="spPrevBtn" title="Предыдущий трек" aria-label="Предыдущий трек">⏮</button>
+    <button class="sp-btn" id="spPlayBtn" title="Воспроизвести / Пауза" aria-label="Воспроизвести или поставить на паузу">▶</button>
+    <button class="sp-icon-btn" id="spNextBtn" title="Следующий трек" aria-label="Следующий трек">⏭</button>
+    <div class="sp-progress-wrap">
+      <span class="sp-time" id="spCurrentTime">0:00</span>
+      <input type="range" class="sp-slider" id="spSlider" value="0" min="0" max="100" step="0.1" aria-label="Перемотка">
+      <span class="sp-time" id="spDuration">0:00</span>
+    </div>
+  </div>
+  <div class="sp-extra">
+    <button class="chip-btn secondary" id="spLyricsBtn" style="padding:6px 10px;font-size:11px;border-radius:8px">Текст</button>
+    <input type="range" class="sp-vol" id="spVolume" min="0" max="1" step="0.02" value="0.9" title="Громкость" aria-label="Громкость">
+    <button class="sp-close" id="spClose" title="Закрыть плеер" aria-label="Закрыть плеер">✕</button>
+  </div>
+  <audio id="globalAudio" preload="metadata"></audio>
+</div>
+
+<div class="toast" id="toast">Скопировано в буфер обмена</div>
+
+<footer>
+  <div class="wrap footer-row">
+    <div><strong>TEMAGAS</strong> — Все тексты тут.</div>
+    <div>© <span id="year"></span> Все права защищены</div>
+  </div>
+</footer>
+
+<div class="modal" id="loginModal">
+  <div class="modal-card">
+    <button class="close" id="closeLogin" aria-label="Закрыть">✕</button>
+    <h2 style="margin:0 0 8px;font-size:22px">Вход владельца</h2>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 20px">Доступ разрешён только подтверждённому аккаунту владельца.</p>
+    <div class="field" style="margin-bottom:16px">
+      <label>Аккаунт владельца</label>
+      <div style="padding:12px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--accent);font-weight:700">alehintema9@gmail.com</div>
+    </div>
+    <button class="primary" id="googleLoginBtn" style="width:100%;height:44px">Войти через Google</button>
+    <div id="loginNotice" aria-live="polite" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<div class="modal song-modal" id="songModal">
+  <div class="modal-card">
+    <button class="close" id="closeSong" aria-label="Закрыть">✕</button>
+    <div id="songContent"></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-storage-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyB7OTpx9Szan_BNZPgGnnSSb-45qpcWDkk",
+    authDomain: "temagas-434cd.firebaseapp.com",
+    projectId: "temagas-434cd",
+    appId: "1:969648646070:web:4935d0fca9bd1710a74317",
+    storageBucket: "temagas-434cd.firebasestorage.app"
+  };
+  const OWNER_EMAIL = 'alehintema9@gmail.com';
+  const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
+
+  const $ = (id) => document.getElementById(id);
+  const escapeHTML = (value='') => String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+  const safeURL = (value='') => {
+    try {
+      const u = new URL(String(value).trim());
+      return ['http:','https:'].includes(u.protocol) ? u.href : '';
+    } catch {
+      return '';
+    }
+  };
+  const formatTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  };
+
+  let app = null, auth = null, db = null, storage = null;
+  let tracks = [], textAlbums = [], isOwner = false;
+  let currentKind = 'all', currentQuery = '', currentNav = 'home';
+  let editingCoverUrl = '', editingAudioUrl = '', editingAlbumCoverUrl = '';
+  let currentPlayingTrackId = null;
+
+  $('year').textContent = new Date().getFullYear();
+
+  if (window.firebase && firebaseConfig.apiKey) {
+    app = firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    storage = firebase.storage();
+    auth.useDeviceLanguage();
+  }
+
+  function generateUniqueCover(title='', artist='') {
+    const seed = (String(title) + String(artist)).split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const hue1 = seed % 360;
+    const hue2 = (hue1 + 42 + (seed % 48)) % 360;
+    return `linear-gradient(135deg, hsl(${hue1}, 54%, 20%), hsl(${hue2}, 44%, 9%))`;
+  }
+
+  /* Тема */
+  const themeToggle = $('themeToggle');
+  function applyTheme(theme) {
+    document.body.setAttribute('data-theme', theme);
+    localStorage.setItem('temagas_theme', theme);
+    themeToggle.textContent = theme === 'dark' ? '💡' : '🌙';
+  }
+  themeToggle.addEventListener('click', () => {
+    const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+  applyTheme(localStorage.getItem('temagas_theme') || 'dark');
+
+  /* Тосты и уведомления */
+  let toastTimer = null;
+  function showToast(msg = 'Скопировано в буфер обмена') {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+  function showNotice(id, msg, kind='') {
+    const el = $(id);
+    if (!el) return;
+    el.className = 'notice' + (kind ? ' ' + kind : '');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+  function hideNotice(id) {
+    const el = $(id);
+    if (el) el.style.display = 'none';
+  }
+
+  /* Группировка релизов и статистика */
+  function releaseKey(t) {
+    return `${(t.artist||'').trim().toLowerCase()}::${(t.release_name||t.title||'').trim().toLowerCase()}`;
+  }
+  function releaseType(count) {
+    if (count <= 1) return 'Single';
+    if (count < 10) return 'EP';
+    return 'Album';
+  }
+  function groupedTracks() {
+    const groups = new Map();
+    for (const t of tracks) {
+      const k = releaseKey(t);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(t);
+    }
+    const types = {};
+    for (const [k, arr] of groups) types[k] = releaseType(arr.length);
+    return types;
+  }
+
+  function updateStats() {
+    const statsSec = $('statsSection');
+    if (!tracks.length && !textAlbums.length) {
+      statsSec.classList.add('hidden');
+      return;
+    }
+    statsSec.classList.remove('hidden');
+    const artists = new Set([
+      ...tracks.map(t => (t.artist||'').trim().toLowerCase()),
+      ...textAlbums.map(a => (a.artist||'').trim().toLowerCase())
+    ].filter(Boolean));
+    const releases = new Set([
+      ...tracks.map(releaseKey),
+      ...textAlbums.map(a => 'album::' + (a.title||'').trim().toLowerCase())
+    ]);
+    $('trackCount').textContent = tracks.length + textAlbums.reduce((sum, a) => sum + (a.songs?.length || 0), 0);
+    $('artistCount').textContent = artists.size;
+    $('releaseCount').textContent = releases.size;
+  }
+
+  function externalLinks(t) {
+    const items = [];
+    const y = safeURL(t.youtube_url);
+    const s = safeURL(t.spotify_url);
+    const o = safeURL(t.other_url);
+    if (y) items.push(['YouTube', y]);
+    if (s) items.push(['Spotify', s]);
+    if (o) items.push([t.other_label || 'Ссылка', o]);
+    return items;
+  }
+  function coverSource(item) {
+    return safeURL(item.cover_url) || item.cover_data || '';
+  }
+
+  /* Рендер каталога */
+  function render() {
+    updateStats();
+    const isTextAlbums = currentNav === 'textAlbums';
+    $('collection').style.display = isTextAlbums ? 'none' : 'block';
+    $('textAlbumsSection').style.display = isTextAlbums ? 'block' : 'none';
+    if (isTextAlbums) {
+      renderTextAlbums();
+      return;
+    }
+
+    const types = groupedTracks();
+    const q = currentQuery.trim().toLowerCase();
+    let list = tracks.filter(t => {
+      const hay = [t.title, t.artist, t.release_name, t.lyrics].join(' ').toLowerCase();
+      const kind = types[releaseKey(t)];
+      return (!q || hay.includes(q)) && (currentKind === 'all' || kind === currentKind);
+    });
+
+    if (currentNav === 'artists') {
+      const seen = new Set();
+      list = list.filter(t => {
+        const a = (t.artist||'').trim().toLowerCase();
+        if (!a || seen.has(a)) return false;
+        seen.add(a);
+        return true;
+      });
+      $('collectionTitle').textContent = 'Исполнители';
+    } else if (currentNav === 'releases') {
+      $('collectionTitle').textContent = 'Релизы';
+    } else {
+      $('collectionTitle').textContent = q ? 'Результаты поиска' : 'Популярные тексты';
+    }
+
+    const grid = $('trackGrid');
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty"><b>${tracks.length ? 'Ничего не найдено' : 'Каталог пока пуст'}</b>${tracks.length ? 'Попробуй изменить запрос или фильтр.' : 'Владелец ещё не добавил треки.'}</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(t => {
+      const type = types[releaseKey(t)] || 'Single';
+      const cover = coverSource(t);
+      const audio = safeURL(t.audio_url);
+      const links = externalLinks(t);
+      const bgStyle = cover ? '' : `background:${generateUniqueCover(t.title, t.artist)}`;
+      const isPlayingThis = currentPlayingTrackId === t.id && !$('globalAudio').paused;
+
+      return `
+        <article class="track">
+          <button type="button" class="cover" style="${bgStyle}" data-open="${escapeHTML(t.id)}">
+            ${cover
+              ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(t.title)}" loading="lazy">`
+              : `<div class="cover-art-gen">${escapeHTML(t.title)}<span>${escapeHTML(t.artist||'Temagas')}</span></div>`}
+            <span class="type">${escapeHTML(type)}</span>
+          </button>
+          <div class="track-body">
+            <h3>${escapeHTML(t.title)}</h3>
+            <div class="artist">${escapeHTML(t.artist||'Temagas')}</div>
+            <div class="track-foot">
+              <small>${escapeHTML(t.release_name || type)}</small>
+              <div class="links">
+                ${audio ? `<button type="button" class="chip-btn play-chip" data-play="${escapeHTML(t.id)}">${isPlayingThis ? '❚❚ Пауза' : '▶ Слушать'}</button>` : ''}
+                <button type="button" class="chip-btn" data-open="${escapeHTML(t.id)}">Текст</button>
+                ${links.map(([label, url]) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`).join('')}
+              </div>
+            </div>
+            ${isOwner ? `
+              <div style="display:flex;gap:6px;margin-top:12px">
+                <button type="button" class="secondary" style="padding:6px 10px;font-size:11px" data-edit="${escapeHTML(t.id)}">Изменить</button>
+                <button type="button" class="secondary" style="padding:6px 10px;font-size:11px;color:#ff6868" data-delete="${escapeHTML(t.id)}">Удалить</button>
+              </div>` : ''}
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  function renderTextAlbums() {
+    const grid = $('textAlbumGrid');
+    if (!grid) return;
+    const q = currentQuery.trim().toLowerCase();
+    const list = textAlbums.filter(a => {
+      const hay = [a.title, a.artist, a.description, ...(a.songs||[]).map(x => `${x.title||''} ${x.lyrics||''}`)].join(' ').toLowerCase();
+      return !q || hay.includes(q);
+    });
+
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty"><b>${textAlbums.length ? 'Ничего не найдено' : 'Нет текстовых альбомов'}</b></div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(a => {
+      const cover = coverSource(a);
+      const bgStyle = cover ? '' : `background:${generateUniqueCover(a.title, a.artist)}`;
+      const count = (a.songs || []).length;
+
+      return `
+        <article class="track">
+          <button type="button" class="cover" style="${bgStyle}" data-open-album="${escapeHTML(a.id)}">
+            ${cover
+              ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(a.title)}" loading="lazy">`
+              : `<div class="cover-art-gen">${escapeHTML(a.title)}<span>${escapeHTML(a.artist||'Temagas')}</span></div>`}
+            <span class="type">Альбом</span>
+          </button>
+          <div class="track-body">
+            <h3>${escapeHTML(a.title)}</h3>
+            <div class="artist">${escapeHTML(a.artist||'Temagas')}</div>
+            <div class="track-foot">
+              <small>${count} ${count === 1 ? 'текст' : 'текстов'}</small>
+              <div class="links">
+                <button type="button" class="chip-btn play-chip" data-open-album="${escapeHTML(a.id)}">Читать</button>
+              </div>
+            </div>
+            ${isOwner ? `
+              <div style="display:flex;gap:6px;margin-top:12px">
+                <button type="button" class="secondary" style="padding:6px 10px;font-size:11px" data-edit-album="${escapeHTML(a.id)}">Изменить</button>
+                <button type="button" class="secondary" style="padding:6px 10px;font-size:11px;color:#ff6868" data-delete-album="${escapeHTML(a.id)}">Удалить</button>
+              </div>` : ''}
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  function renderAdminList() {
+    const box = $('adminManageList');
+    if (!box) return;
+    if (!tracks.length && !textAlbums.length) {
+      box.innerHTML = '<div class="empty"><b>Пока пусто</b>Добавьте первую песню или текстовый альбом.</div>';
+      return;
+    }
+    const trackRows = tracks.map(t => `
+      <div class="manage-item">
+        <div>
+          <strong>${escapeHTML(t.title)} — ${escapeHTML(t.artist || 'Temagas')}</strong>
+          <small>Песня${t.release_name ? ` · ${escapeHTML(t.release_name)}` : ''}${t.audio_url ? ' · Есть аудио' : ''}</small>
+        </div>
+        <div class="manage-actions">
+          <button type="button" class="secondary" style="height:34px;padding:0 12px;font-size:12px" data-edit="${escapeHTML(t.id)}">Изменить</button>
+          <button type="button" class="secondary" style="height:34px;padding:0 12px;font-size:12px;color:#ff6868" data-delete="${escapeHTML(t.id)}">Удалить</button>
+        </div>
+      </div>`).join('');
+
+    const albumRows = textAlbums.map(a => `
+      <div class="manage-item">
+        <div>
+          <strong>${escapeHTML(a.title)} — ${escapeHTML(a.artist || 'Temagas')}</strong>
+          <small>Текстовый альбом · ${(a.songs||[]).length} треков</small>
+        </div>
+        <div class="manage-actions">
+          <button type="button" class="secondary" style="height:34px;padding:0 12px;font-size:12px" data-edit-album="${escapeHTML(a.id)}">Изменить</button>
+          <button type="button" class="secondary" style="height:34px;padding:0 12px;font-size:12px;color:#ff6868" data-delete-album="${escapeHTML(a.id)}">Удалить</button>
+        </div>
+      </div>`).join('');
+
+    box.innerHTML = trackRows + albumRows;
+  }
+
+  /* Загрузка из Firestore */
+  async function loadTracks() {
+    if (!db) { tracks = []; render(); return; }
+    try {
+      const snap = await db.collection('tracks').orderBy('created_at', 'desc').get();
+      tracks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      render();
+      renderAdminList();
+      hideNotice('connectionNotice');
+    } catch (e) {
+      showNotice('connectionNotice', 'Ошибка загрузки каталога: ' + e.message, 'error');
+    }
+  }
+
+  async function loadTextAlbums() {
+    if (!db) { textAlbums = []; renderTextAlbums(); return; }
+    try {
+      const snap = await db.collection('text_albums').orderBy('created_at', 'desc').get();
+      textAlbums = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderTextAlbums();
+      renderAdminList();
+    } catch {
+      $('textAlbumGrid').innerHTML = '<div class="empty"><b>Не удалось загрузить альбомы</b></div>';
+    }
+  }
+
+  /* Плеер */
+  const audioEl = $('globalAudio');
+  const stickyPlayer = $('stickyPlayer');
+  const spPlayBtn = $('spPlayBtn');
+  const spSlider = $('spSlider');
+  const spCurrentTime = $('spCurrentTime');
+  const spDuration = $('spDuration');
+  const spVolume = $('spVolume');
+
+  function syncPlayerSpacing() {
+    const visible = stickyPlayer.classList.contains('show');
+    const h = visible ? stickyPlayer.getBoundingClientRect().height + 28 : 0;
+    document.documentElement.style.setProperty('--player-space', `${h}px`);
+  }
+
+  function playTrackById(id) {
+    const t = tracks.find(x => x.id === id);
+    const url = t ? safeURL(t.audio_url) : '';
+    if (!t || !url) {
+      showToast('У этого трека нет аудиофайла');
+      return;
+    }
+
+    const sameTrack = currentPlayingTrackId === t.id;
+    currentPlayingTrackId = t.id;
+    $('spTitle').textContent = t.title || 'Трек';
+    $('spArtist').textContent = t.artist || 'Temagas';
+
+    const cover = coverSource(t);
+    $('spCoverContainer').innerHTML = cover
+      ? `<img src="${escapeHTML(cover)}" alt="">`
+      : `<span>T.</span>`;
+
+    stickyPlayer.classList.add('show');
+    syncPlayerSpacing();
+
+    if (!sameTrack || audioEl.src !== url) {
+      audioEl.src = url;
+      audioEl.play().catch(() => {});
+    } else if (audioEl.paused) {
+      audioEl.play().catch(() => {});
+    } else {
+      audioEl.pause();
+    }
+  }
+
+  function stepAudioTrack(dir) {
+    const playable = tracks.filter(t => safeURL(t.audio_url));
+    if (!playable.length) return;
+    const idx = playable.findIndex(t => t.id === currentPlayingTrackId);
+    const nextIdx = idx === -1 ? 0 : (idx + dir + playable.length) % playable.length;
+    playTrackById(playable[nextIdx].id);
+  }
+
+  spPlayBtn.addEventListener('click', () => {
+    if (!audioEl.src) return;
+    if (audioEl.paused) audioEl.play().catch(() => {});
+    else audioEl.pause();
+  });
+  $('spPrevBtn').addEventListener('click', () => stepAudioTrack(-1));
+  $('spNextBtn').addEventListener('click', () => stepAudioTrack(1));
+  $('spLyricsBtn').addEventListener('click', () => {
+    if (currentPlayingTrackId) openTrackModal(currentPlayingTrackId);
+  });
+  $('spClose').addEventListener('click', () => {
+    audioEl.pause();
+    audioEl.removeAttribute('src');
+    audioEl.load();
+    currentPlayingTrackId = null;
+    stickyPlayer.classList.remove('show');
+    syncPlayerSpacing();
+    render();
+  });
+
+  spVolume.addEventListener('input', () => {
+    audioEl.volume = Number(spVolume.value);
+  });
+  audioEl.volume = Number(spVolume.value);
+
+  audioEl.addEventListener('play', () => { spPlayBtn.textContent = '❚❚'; render(); });
+  audioEl.addEventListener('pause', () => { spPlayBtn.textContent = '▶'; render(); });
+  audioEl.addEventListener('ended', () => stepAudioTrack(1));
+  audioEl.addEventListener('loadedmetadata', () => {
+    spSlider.max = audioEl.duration || 100;
+    spDuration.textContent = formatTime(audioEl.duration);
+  });
+  audioEl.addEventListener('timeupdate', () => {
+    if (!spSlider.matches(':active')) {
+      spSlider.value = audioEl.currentTime || 0;
+    }
+    spCurrentTime.textContent = formatTime(audioEl.currentTime);
+    if (audioEl.duration) spDuration.textContent = formatTime(audioEl.duration);
+  });
+  spSlider.addEventListener('input', () => {
+    audioEl.currentTime = Number(spSlider.value);
+  });
+
+  /* Модалки трека и текстового альбома */
+  function openTrackModal(id) {
+    const t = tracks.find(x => x.id === id);
+    if (!t) return;
+    const cover = coverSource(t);
+    const links = externalLinks(t);
+    const hasAudio = !!safeURL(t.audio_url);
+
+    $('songContent').innerHTML = `
+      <div class="modal-meta">
+        ${cover ? `<img class="modal-cover" src="${escapeHTML(cover)}" alt="">` : `<div class="modal-cover">T.</div>`}
+        <div>
+          <h2 style="margin:0;font-size:22px">${escapeHTML(t.title)}</h2>
+          <div style="color:var(--muted);font-size:14px;font-weight:600;margin-top:4px">${escapeHTML(t.artist || 'Temagas')}${t.release_name ? ` · ${escapeHTML(t.release_name)}` : ''}</div>
+        </div>
+      </div>
+      <div class="modal-toolbar">
+        ${hasAudio ? `<button type="button" class="primary" style="height:36px;padding:0 16px;font-size:12px" id="modalPlayBtn">▶ Слушать трек</button>` : ''}
+        <button type="button" class="secondary" style="height:36px;padding:0 14px;font-size:12px" id="copyLyricsBtn">Скопировать текст</button>
+        ${links.map(([label, url]) => `<a class="secondary" style="display:inline-grid;place-items:center;height:36px;padding:0 14px;font-size:12px;text-decoration:none" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`).join('')}
+      </div>
+      <div class="lyrics">${escapeHTML(t.lyrics || 'Текст пока не добавлен.')}</div>
+    `;
+    $('songModal').classList.add('show');
+
+    const playBtn = $('modalPlayBtn');
+    if (playBtn) playBtn.addEventListener('click', () => playTrackById(t.id));
+    $('copyLyricsBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(t.lyrics || '');
+        showToast('Текст скопирован');
+      } catch {
+        showToast('Не удалось скопировать');
+      }
+    });
+  }
+
+  function openTextAlbumModal(id, songIndex = 0) {
+    const album = textAlbums.find(x => x.id === id);
+    if (!album) return;
+    const songs = Array.isArray(album.songs) && album.songs.length
+      ? album.songs
+      : [{ title: album.title, lyrics: album.description || 'Тексты не добавлены.' }];
+    const idx = Math.max(0, Math.min(songIndex, songs.length - 1));
+    const current = songs[idx];
+    const cover = coverSource(album);
+
+    $('songContent').innerHTML = `
+      <div class="modal-meta">
+        ${cover ? `<img class="modal-cover" src="${escapeHTML(cover)}" alt="">` : `<div class="modal-cover">T.</div>`}
+        <div>
+          <h2 style="margin:0;font-size:22px">${escapeHTML(album.title)}</h2>
+          <div style="color:var(--muted);font-size:14px;font-weight:600;margin-top:4px">${escapeHTML(album.artist || 'Temagas')}</div>
+        </div>
+      </div>
+      ${album.description ? `<p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 12px">${escapeHTML(album.description)}</p>` : ''}
+      <div class="album-songs-nav">
+        ${songs.map((s, i) => `<button type="button" class="album-song-btn ${i === idx ? 'active' : ''}" data-album-song="${i}">${escapeHTML(s.title || `Трек ${i + 1}`)}</button>`).join('')}
+      </div>
+      <div class="modal-toolbar">
+        <button type="button" class="secondary" style="height:36px;padding:0 14px;font-size:12px" id="copyAlbumSongBtn">Скопировать текст</button>
+      </div>
+      <h3 style="margin:18px 0 0;font-size:17px">${escapeHTML(current.title || `Трек ${idx + 1}`)}</h3>
+      <div class="lyrics">${escapeHTML(current.lyrics || '')}</div>
+    `;
+    $('songModal').classList.add('show');
+
+    $('songContent').querySelectorAll('[data-album-song]').forEach(btn => {
+      btn.addEventListener('click', () => openTextAlbumModal(id, Number(btn.dataset.albumSong)));
+    });
+    $('copyAlbumSongBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(current.lyrics || '');
+        showToast('Текст скопирован');
+      } catch {
+        showToast('Не удалось скопировать');
+      }
+    });
+  }
+
+  $('closeSong').addEventListener('click', () => $('songModal').classList.remove('show'));
+  $('songModal').addEventListener('click', (e) => {
+    if (e.target === $('songModal')) $('songModal').classList.remove('show');
+  });
+
+  /* Навигация, поиск, фильтры */
+  document.querySelectorAll('nav button[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('nav button[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentNav = btn.dataset.filter;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.filters .filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filters .filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentKind = btn.dataset.kind;
+      render();
+    });
+  });
+
+  $('searchInput').addEventListener('input', (e) => {
+    currentQuery = e.target.value;
+    render();
+  });
+  $('searchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    currentQuery = $('searchInput').value;
+    render();
+    $('collection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* Делегирование кликов по карточкам */
+  document.addEventListener('click', (e) => {
+    const playBtn = e.target.closest('[data-play]');
+    if (playBtn) { playTrackById(playBtn.dataset.play); return; }
+
+    const openBtn = e.target.closest('[data-open]');
+    if (openBtn) { openTrackModal(openBtn.dataset.open); return; }
+
+    const openAlbumBtn = e.target.closest('[data-open-album]');
+    if (openAlbumBtn) { openTextAlbumModal(openAlbumBtn.dataset.openAlbum, 0); return; }
+
+    const editBtn = e.target.closest('[data-edit]');
+    if (editBtn && isOwner) { startEditTrack(editBtn.dataset.edit); return; }
+
+    const delBtn = e.target.closest('[data-delete]');
+    if (delBtn && isOwner) { deleteTrack(delBtn.dataset.delete); return; }
+
+    const editAlbBtn = e.target.closest('[data-edit-album]');
+    if (editAlbBtn && isOwner) { startEditAlbum(editAlbBtn.dataset.editAlbum); return; }
+
+    const delAlbBtn = e.target.closest('[data-delete-album]');
+    if (delAlbBtn && isOwner) { deleteAlbum(delAlbBtn.dataset.deleteAlbum); return; }
+  });
+
+  /* Авторизация и админка */
+  function setOwnerMode(active) {
+    isOwner = active;
+    $('ownerOpen').textContent = active ? 'Владелец' : 'Вход владельца';
+    $('ownerOpen').classList.toggle('active', active);
+    $('addTabButton').style.display = active ? 'inline-block' : 'none';
+    $('adminPanel').classList.toggle('show', active);
+    render();
+    renderAdminList();
+  }
+
+  $('ownerOpen').addEventListener('click', () => {
+    if (isOwner) {
+      $('adminPanel').classList.add('show');
+      $('adminPanel').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    hideNotice('loginNotice');
+    $('loginModal').classList.add('show');
+  });
+  $('addTabButton').addEventListener('click', () => {
+    $('adminPanel').classList.add('show');
+    $('adminPanel').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('closeLogin').addEventListener('click', () => $('loginModal').classList.remove('show'));
+  $('loginModal').addEventListener('click', (e) => {
+    if (e.target === $('loginModal')) $('loginModal').classList.remove('show');
+  });
+
+  $('googleLoginBtn').addEventListener('click', async () => {
+    if (!auth) {
+      showNotice('loginNotice', 'Firebase Auth не инициализирован.', 'error');
+      return;
+    }
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ login_hint: OWNER_EMAIL });
+      const res = await auth.signInWithPopup(provider);
+      const email = (res.user?.email || '').toLowerCase();
+      if (email !== OWNER_EMAIL.toLowerCase()) {
+        await auth.signOut();
+        showNotice('loginNotice', `Аккаунт ${email || 'без email'} не имеет прав владельца.`, 'error');
+        return;
+      }
+      $('loginModal').classList.remove('show');
+      showToast('Вы вошли как владелец');
+    } catch (err) {
+      showNotice('loginNotice', 'Ошибка входа: ' + err.message, 'error');
+    }
+  });
+
+  $('logoutBtn').addEventListener('click', async () => {
+    if (auth) await auth.signOut();
+    setOwnerMode(false);
+    showToast('Вы вышли из режима владельца');
+  });
+
+  if (auth) {
+    auth.onAuthStateChanged((user) => {
+      const validOwner = !!(user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
+      setOwnerMode(validOwner);
+    });
+  }
+
+  document.querySelectorAll('.admin-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.adminTab;
+      if (target === 'song') $('adminSongPage').classList.add('active');
+      if (target === 'textAlbum') $('adminTextAlbumPage').classList.add('active');
+      if (target === 'manage') { $('adminManagePage').classList.add('active'); renderAdminList(); }
+    });
+  });
+
+  async function uploadToStorage(file, folder) {
+    if (!storage || !file) return '';
+    const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const ref = storage.ref(`${folder}/${Date.now()}_${cleanName}`);
+    await ref.put(file);
+    return await ref.getDownloadURL();
+  }
+
+  function resetTrackForm() {
+    $('trackForm').reset();
+    $('editId').value = '';
+    $('artist').value = 'Temagas';
+    $('cancelEdit').hidden = true;
+    $('saveBtn').textContent = 'Опубликовать трек';
+    $('audioStatus').textContent = '';
+    editingCoverUrl = '';
+    editingAudioUrl = '';
+    hideNotice('formNotice');
+  }
+
+  $('cancelEdit').addEventListener('click', resetTrackForm);
+
+  function startEditTrack(id) {
+    const t = tracks.find(x => x.id === id);
+    if (!t) return;
+    $('adminPanel').classList.add('show');
+    document.querySelector('[data-admin-tab="song"]').click();
+    $('editId').value = t.id;
+    $('title').value = t.title || '';
+    $('artist').value = t.artist || 'Temagas';
+    $('releaseName').value = t.release_name || '';
+    $('coverUrl').value = t.cover_url || '';
+    $('youtubeUrl').value = t.youtube_url || '';
+    $('spotifyUrl').value = t.spotify_url || '';
+    $('otherUrl').value = t.other_url || '';
+    $('otherLabel').value = t.other_label || '';
+    $('lyrics').value = t.lyrics || '';
+    editingCoverUrl = t.cover_url || '';
+    editingAudioUrl = t.audio_url || '';
+    $('audioStatus').textContent = editingAudioUrl ? 'Аудиофайл уже прикреплён (можно заменить новым)' : '';
+    $('cancelEdit').hidden = false;
+    $('saveBtn').textContent = 'Сохранить изменения';
+    $('adminPanel').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  $('trackForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!db || !isOwner) return;
+    const audioFile = $('audioFile').files[0];
+    if (audioFile && audioFile.size > MAX_AUDIO_BYTES) {
+      showNotice('formNotice', 'Аудиофайл больше 25 МБ.', 'error');
+      return;
+    }
+
+    $('saveBtn').disabled = true;
+    hideNotice('formNotice');
+    try {
+      let coverUrl = safeURL($('coverUrl').value) || editingCoverUrl || '';
+      const coverFile = $('coverFile').files[0];
+      if (coverFile) {
+        showNotice('formNotice', 'Загружаем обложку…');
+        coverUrl = await uploadToStorage(coverFile, 'covers');
+      }
+
+      let audioUrl = editingAudioUrl || '';
+      if (audioFile) {
+        showNotice('formNotice', 'Загружаем аудиофайл…');
+        audioUrl = await uploadToStorage(audioFile, 'audio');
+      }
+
+      const payload = {
+        title: $('title').value.trim(),
+        artist: $('artist').value.trim() || 'Temagas',
+        release_name: $('releaseName').value.trim(),
+        cover_url: coverUrl,
+        audio_url: audioUrl,
+        youtube_url: safeURL($('youtubeUrl').value),
+        spotify_url: safeURL($('spotifyUrl').value),
+        other_url: safeURL($('otherUrl').value),
+        other_label: $('otherLabel').value.trim(),
+        lyrics: $('lyrics').value.trim(),
+        updated_at: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      const editId = $('editId').value;
+      if (editId) {
+        await db.collection('tracks').doc(editId).update(payload);
+        showToast('Трек обновлён');
+      } else {
+        payload.created_at = firebase.firestore.FieldValue.serverTimestamp();
+        await db.collection('tracks').add(payload);
+        showToast('Трек опубликован');
+      }
+
+      resetTrackForm();
+      await loadTracks();
+    } catch (err) {
+      showNotice('formNotice', 'Ошибка сохранения: ' + err.message, 'error');
+    } finally {
+      $('saveBtn').disabled = false;
+    }
+  });
+
+  async function deleteTrack(id) {
+    if (!db || !isOwner) return;
+    if (!confirm('Удалить этот трек?')) return;
+    try {
+      await db.collection('tracks').doc(id).delete();
+      showToast('Трек удалён');
+      await loadTracks();
+    } catch (err) {
+      showToast('Ошибка удаления: ' + err.message);
+    }
+  }
+
+  /* Текстовые альбомы: парсинг и сохранение */
+  function parseAlbumSongs(raw) {
+    return String(raw || '')
+      .split(/\n\s*---\s*\n/g)
+      .map(block => block.trim())
+      .filter(Boolean)
+      .map((block, idx) => {
+        const lines = block.split(/\r?\n/);
+        const title = (lines.shift() || `Трек ${idx + 1}`).trim();
+        const lyrics = lines.join('\n').trim();
+        return { title, lyrics };
+      });
+  }
+
+  function formatAlbumSongs(songs) {
+    return (songs || []).map(s => `${s.title || 'Трек'}\n${s.lyrics || ''}`).join('\n\n---\n\n');
+  }
+
+  function resetAlbumForm() {
+    $('textAlbumForm').reset();
+    $('editAlbumId').value = '';
+    $('albumArtist').value = 'Temagas';
+    $('cancelAlbumEdit').hidden = true;
+    $('saveAlbumBtn').textContent = 'Опубликовать альбом';
+    editingAlbumCoverUrl = '';
+    hideNotice('albumFormNotice');
+  }
+
+  $('cancelAlbumEdit').addEventListener('click', resetAlbumForm);
+
+  function startEditAlbum(id) {
+    const a = textAlbums.find(x => x.id === id);
+    if (!a) return;
+    $('adminPanel').classList.add('show');
+    document.querySelector('[data-admin-tab="textAlbum"]').click();
+    $('editAlbumId').value = a.id;
+    $('albumTitle').value = a.title || '';
+    $('albumArtist').value = a.artist || 'Temagas';
+    $('albumDescription').value = a.description || '';
+    $('albumCoverUrl').value = a.cover_url || '';
+    $('albumSongs').value = formatAlbumSongs(a.songs);
+    editingAlbumCoverUrl = a.cover_url || '';
+    $('cancelAlbumEdit').hidden = false;
+    $('saveAlbumBtn').textContent = 'Сохранить альбом';
+    $('adminPanel').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  $('textAlbumForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!db || !isOwner) return;
+    const songs = parseAlbumSongs($('albumSongs').value);
+    if (!songs.length) {
+      showNotice('albumFormNotice', 'Добавьте хотя бы одну песню с текстом.', 'error');
+      return;
+    }
+
+    $('saveAlbumBtn').disabled = true;
+    hideNotice('albumFormNotice');
+    try {
+      let coverUrl = safeURL($('albumCoverUrl').value) || editingAlbumCoverUrl || '';
+      const coverFile = $('albumCoverFile').files[0];
+      if (coverFile) {
+        showNotice('albumFormNotice', 'Загружаем обложку…');
+        coverUrl = await uploadToStorage(coverFile, 'album_covers');
+      }
+
+      const payload = {
+        title: $('albumTitle').value.trim(),
+        artist: $('albumArtist').value.trim() || 'Temagas',
+        description: $('albumDescription').value.trim(),
+        cover_url: coverUrl,
+        songs,
+        updated_at: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      const editId = $('editAlbumId').value;
+      if (editId) {
+        await db.collection('text_albums').doc(editId).update(payload);
+        showToast('Альбом обновлён');
+      } else {
+        payload.created_at = firebase.firestore.FieldValue.serverTimestamp();
+        await db.collection('text_albums').add(payload);
+        showToast('Альбом опубликован');
+      }
+
+      resetAlbumForm();
+      await loadTextAlbums();
+    } catch (err) {
+      showNotice('albumFormNotice', 'Ошибка сохранения: ' + err.message, 'error');
+    } finally {
+      $('saveAlbumBtn').disabled = false;
+    }
+  });
+
+  async function deleteAlbum(id) {
+    if (!db || !isOwner) return;
+    if (!confirm('Удалить этот текстовый альбом?')) return;
+    try {
+      await db.collection('text_albums').doc(id).delete();
+      showToast('Альбом удалён');
+      await loadTextAlbums();
+    } catch (err) {
+      showToast('Ошибка удаления: ' + err.message);
+    }
+  }
+
+  /* Старт */
+  loadTracks();
+  loadTextAlbums();
+</script>
+</body>
+</html>
